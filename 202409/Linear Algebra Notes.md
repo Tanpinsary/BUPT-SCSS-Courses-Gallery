@@ -1,16 +1,3 @@
----
-title: 线性代数复习提纲
-date: 2025-01-03 12:58:16
-updated: 2025-04-13 14:31:56
-categories:
-  - 笔记
-  - 数学
-tags:
-  - 复习笔记
-  - 数学
-cover: https://pic.arctanp.top/PicGo/1742042046711.jpeg
----
-
 > 2025.10.20 有小登在群里问线性代数，由于有点忘了于是回来翻博客，意外发现我草之前不小心删掉了，找了半天没找到，只能从 github commit history 里面找到渲染完的 html 然后用 copilot 修复了一下。哎凑活看吧。
 
 # 线性代数复习提纲

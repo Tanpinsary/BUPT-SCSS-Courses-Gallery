@@ -1,382 +1,184 @@
 # 数学分析（上）复习提纲
 
-## 一、极限
+## 一、 极限
 
-1. 函数极限
-   $$\lim_{x \to \infty}f(x) = A$$
-   注意$f(x)$在$U(X_0)$局部有界
+### 1. 定义与性质
+- **函数极限**：$\lim_{x \to \infty}f(x) = A$
+  - 注意：$f(x)$ 在 $U(x_0)$ 内局部有界。
+- **数列极限**：$\lim_{n \to \infty}a_n = a$
+  - 注意：收敛数列必有界。
 
-   数列极限
-   $$\lim_{n \to \infty}a_n = a$$
-   注意$a_n$有界
+### 2. 收敛准则
+- **夹逼准则**（Squeeze Theorem）
+- **单调有界准则**：单调有界数列必有极限。
+- **柯西收敛准则**：数列 $\{a_n\}$ 收敛 $\Leftrightarrow \forall \varepsilon > 0, \exists N, \forall n, m > N, |a_n - a_m| < \varepsilon$。
 
-2. 收敛准则
+### 3. 无穷小量比较
+- 使用洛必达法则（L'Hôpital's rule）或泰勒展开：
+  - **等价**：$\alpha \sim \beta \Rightarrow \lim \frac{\alpha}{\beta} = 1$
+  - **同阶**：$\alpha = O(\beta)$
+  - **高阶**：$\alpha = o(\beta)$
 
-   - 夹逼准则
-   - 单调有界准则
-   - 柯西收敛准则
+### 4. 两个重要极限
+$$ \lim_{x \to 0}\frac{\sin x}{x} = 1 \qquad \lim_{x \to \infty}\left(1 + \frac{1}{x}\right)^x = e $$
 
-3. 无穷小之间的比较（洛必达法则）
+---
 
-   - 等价无穷小
-   - 同阶无穷小
-   - 高阶无穷小
+## 二、 连续性
 
-4. 两个重要极限
-   $$\begin{align}
-   \lim_{x \to 0}\frac{x}{\sin x} &= 1 \\
-   \lim_{x \to 0}(1 + x)^{\frac{1}{x}} &= e
-   \end{align}$$
+### 1. 连续判定条件
+函数 $f(x)$ 在 $x_0$ 处连续 $\Leftrightarrow \lim_{x \to x_0} f(x) = f(x_0)$。具体包含：
+1. $\lim_{x \to x_0}f(x) = A$ 存在；
+2. $f(x_0)$ 有定义；
+3. $A = f(x_0)$。
 
-## 二、连续
+**闭区间连续函数的性质：**
+- **有界性定理**
+- **最大最小值定理**
+- **介值定理（零点定理）**
 
-1. 连续判定条件
-   $$\begin{align}
-   \lim_{x \to x_0}f(x) &= A\\
-   f(x_0)&\text{存在}\\
-   f(x_0) &= A\\
-   \end{align}$$
-   连续意味着极限存在，在有限闭区间上
+### 2. 间断点分类
+- **第一类间断点**（左右极限均存在）：
+  - $f(x_0^+) = f(x_0^-)$：**可去间断点**
+  - $f(x_0^+) \neq f(x_0^-)$：**跳跃间断点**
+- **第二类间断点**（左右极限至少一个不存在）：
+  - **无穷间断点**（极限为 $\infty$）
+  - **振荡间断点**（如 $\sin \frac{1}{x}$）
 
-   - 有界
-   - 最值定理
-   - 介值定理（零点定理）
+---
 
-2. 不连续 => 间断点
+## 三、 导数
 
-   - 第一类间断点 
+### 1. 定义与基本规则
+**导数定义**：
+$$ f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x} $$
+- **连续与可导**：可导 $\Rightarrow$ 连续 $\Rightarrow$ 极限存在（反之不一定成立）。
+
+**求导法则**：
+- **四则运算**：
+  $$ (uv)' = u'v + uv' \qquad \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2} $$
+- **复合函数（链式法则）**：$[f(g(x))]' = f'(g(x)) \cdot g'(x)$
+- **反函数求导**：$\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{1}{\frac{\mathrm{d}x}{\mathrm{d}y}}$
 
-     左右极限都存在
+### 2. 特殊求导
+- **参数方程**：若 $\begin{cases} x = x(t) \\ y = y(t) \end{cases}$，则 $\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y'(t)}{x'(t)}$。
+- **隐函数求导**：对 $F(x, y) = 0$ 两边关于 $x$ 求导，将 $y$ 视为 $y(x)$。
+- **高阶导数（莱布尼茨公式）**：
+  $$ (uv)^{(n)} = \sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)} $$
 
-     - $f(x_0^+) = f(x_0^-)$ 可去
-     - $f(x_0^+)\neq f(x_0^-)$ 跳跃
+---
 
-   - 第二类间断点
+## 四、 微分
+
+### 1. 定义与关系
+若 $\Delta y = A \Delta x + o(\Delta x)$，则称 $f$ 在 $x_0$ 可微。
+- **等价性**：在元函数中，可微 $\Leftrightarrow$ 可导，且 $A = f'(x_0)$。
+- **线性近似**：$\mathrm{d}y = f'(x) \mathrm{d}x \approx \Delta y$。
+
+### 2. 高阶微分
+$$ \mathrm{d}^n y = f^{(n)}(x) (\mathrm{d}x)^n $$
+
+---
 
-     左右极限至少有一个不存在
-
-     - 无穷间断点
-     - 振荡间断点
-
-## 三、导数
-
-1. 定义
-   $$\lim_{x \to x_0}  \frac{f(x)-f(x_0)}{x - x_0} = f'(x)$$
-
-   - 即：差商的极限存在
-
-     即：$f(x) \to f(x_0)$
-
-     即：连续
-
-     即：极限存在
-
-   - 四则运算
-     $$\begin{align}
-     (uv)' &= uv' + u'v\\
-     \left(\frac{u}{v}\right)' &= \frac{u'v - uv'}{v^2}
-     \end{align}$$
-
-   - 复合函数求导链式法则
-     $$[f(g(x))]' = f'(g(x)) \cdot g'(x)$$
-
-   - 反函数求导法则
-     $$\frac{dy}{dx} = \frac{1}{\frac{dx}{dy}}$$
-
-2. 参数方程求导
-   $$\begin{align}
-   \text{由}\begin{cases}
-   x = x(t)\\
-   y = y(t)\\
-   \end{cases}
-   \\
-   \text{得}\frac{dy}{dx} = \frac{y'(t)}{x'(t)}
-   \end{align}$$
-
-3. 高阶求导：莱布尼茨公式
-   $$(uv)^{(n)} = \sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)}$$
-
-4. 隐函数求导
-   $$\begin{align}
-   F(x,y) = 0\\
-   \text{将y看成x的函数，方程两边求导，按照复合函数链式求导法则}\\
-   \frac{d}{dx}F(x, y(x)) = 0
-   \end{align}$$
-
-## 四、微分
-
-1. 定义
-   $$\begin{align}
-   y &= f(x)\\
-   \Delta y &= A \Delta x + o(\Delta x)
-   \end{align}$$
-   => 可微（与可导等价）
-
-   => $A = f'(x_0)$
-
-   => $\Delta y \approx dy \quad (|\Delta x| \text{很小})$
-   
-2. 高阶微分
-   $$\begin{align*}
-   dy &= f'(x) dx \\
-   \Rightarrow d^2y &= d(dy) = d(f'(x) dx) = f''(x) (dx)^2 \\
-   \Rightarrow d^n y &= f^{(n)}(x) (dx)^n \quad \text{高阶微分}
-   \end{align*}$$
-
-## 五、中值定理
-
-- 前提条件：
-
-  - 闭区间连续
-
-  - 开区间可导
-
-- 三大中值定理：
-
-   $$\text{罗尔定理} \quad (f(b) = f(a)) \Rightarrow \exists \xi \in (a, b) \text{ 使得 } f'(\xi) = 0$$
-
-   $$\text{拉格朗日中值定理} \quad \exists \xi \in (a, b) \text{ 使得 } f'(\xi) = \frac{f(b) - f(a)}{b - a}$$
-
-   $$\text{柯西中值定理} \quad \exists \xi \in (a, b) \text{ 使得 } \frac{f'(\xi)}{g'(\xi)} = \frac{f(b) - f(a)}{g(b) - g(a)} \quad (g'(x) \neq 0)$$
-
-## 六、极值点与拐点
-
-1. **驻点**
-   函数$f(x)$的驻点发生在其一阶导数$f'(x)$为零或不存在的地方
-   $$f'(x_0) = 0 \quad \text{或} \quad f'(x_0) \text{ 不存在}$$
-
-2. **极值点**：
-
-   - **极大值**：如果函数$f(x)$在$x_0$处的一阶导数从正变负，那么$x_0$是极大值点
-     $$f'(x) > 0 \text{ 当 } x < x_0 \quad \text{且} \quad f'(x) < 0 \text{ 当 } x > x_0$$
-
-   - **极小值**：如果函数$f(x)$在$x_0$处的一阶导数从负变正，那么$x_0$是极小值点
-     $$f'(x) < 0 \text{ 当 } x < x_0 \quad \text{且} \quad f'(x) > 0 \text{ 当 } x > x_0$$
-
-3. **凹凸性**
-   $$\begin{align}
-   y''(x_0) > 0 \quad \text{凹} \\
-   y''(x_0) < 0 \quad \text{凸}
-   \end{align}$$
-   
-4. **拐点**：
-   拐点发生在函数的二阶导数$f''(x)$改变符号的地方，意味着函数的凹凸性在该点发生变化
-   $$f''(x_0) = 0 \quad \text{或} \quad f''(x_0) \text{ 不存在} \quad \text{且} \quad \text{符号变化}$$
-   
-5. 
-
-## 七、泰勒定理
-
-- $f(x)$在$x_0$处$n$阶可导
-
-则：
-$$f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + o((x - x_0)^n)$$
-其中：$o((x - x_0)^n)$称为皮亚诺余项
-
-- 若在包含$x_0$的区间上$n+1$阶可导
-
-则：
-$$f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + \frac{f^{(n + 1)}(\theta x_0)}{(n + 1)!}(x - x_0)^{n + 1} \quad \theta \in (0, 1)$$
-其中：$\frac{f^{(n + 1)}(\theta x_0)}{(n + 1)!}(x - x_0)^{n + 1}$称为拉格朗日余项
-
-- 当$x_0 = 0$时，称为麦克劳林公式（求解极限或证明不等式的好帮手）
-
-  - 常见的麦克劳林公式
-    $$\begin{align}
-    e^x &= 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!} + o_n(x^{n+1})\\
-    \sin x &= x - \frac{x^3}{3!} + \cdots + (-1)^{m+1} \frac{x^{2m-1}}{(2m-1)!} + o_{2m+1}(x^{2m+1})\\
-    \cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} + \cdots + (-1)^m \frac{x^{2m}}{(2m)!} + o_{2m+2}(x^{2m+2})\\
-    \ln(1+x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots + (-1)^{n-1} \frac{x^{n}}{n} + o_{n+1}(x^{n+1})\\
-    (1+x)^d &= 1 + dx + \cdots + \frac{d(d-1)\cdots(d-n+1)}{n!} x^n + o_{n+1}(x^{n+1})
-    \end{align}$$
-  
-- 
-
-## 八、积分
-
-1. 定义 特殊形式的极限
-   $$\int_{a}^{b} f(x) \, dx = \sum_{\lambda \to 0} f(\xi_i) \Delta x_i$$
-
-   - 存在条件
-     - 连续
-     - 有有限个第一类间断点
-
-2. 牛顿-莱布尼茨公式
-   $$\int_{a}^{b} f(x) \, dx = F(x) \big|_{a}^{b} = F(b) - F(a)$$
-
-3. 不定积分 => 所求得函数族
-   $$\int f(x) \, dx = F(x) + C$$
-
-4. 初等函数不定积分法
-
-   - 换元法
-   - 分部积分法
-
-5. 积分上限函数的求导
-   $$\begin{align}
-   \frac{d}{dx} \left( \int_{a}^{x} f(t) \, dt \right) &= f(x)\\
-   \frac{d}{dx} \left( \int_{h(x)}^{g(x)} f(t) \, dt \right) &= f(g(x)) \cdot g'(x) - f(h(x)) \cdot h'(x)
-   \end{align}$$
-   
-6. 有理函数的不定积分：
-
-   假分式 => 真分数 => 分解为$\frac{1}{(x - a)^k}$和$\frac{Ax + B}{(x^2 + px + q)^2}$
-
-7. 定积分的应用
-
-   旋转体的体积
-
-   - 绕x轴旋转体积
-     $$\int_{a}^{b} \pi f^2(x) \, dx$$
-
-   - 绕y轴旋转体积
-     $$\int_{c}^{d} \pi \phi^2(y) \, dy$$
-
-## 九、反常积分
-
-- 分类
-
-  - 无穷限
-    $$\int_{a}^{+\infty} f(x) \, dx$$
-
-  - 无界积分
-    $$\int_{a}^{b} \frac{1}{(x - a)^q} \, dx$$
-
-- 计算方法
-  $$\int_{a}^{+\infty} f(x) \, dx = F(x) \big|_{a}^{+\infty} = F(+\infty) - F(a)$$
-
-- 敛散性：找标杆
-  $$\int_{a}^{+\infty} \frac{1}{x^p} \, dx =
-  \begin{cases}
-  p > 1 \quad \text{收敛} \\
-  p \leq 1 \quad \text{发散}
-  \end{cases}$$
-  $$\int_{a}^{b} \frac{1}{(x - a)^q} \, dx =
-  \begin{cases}
-  q < 1 \quad \text{收敛} \\
-  q \geq 1 \quad \text{发散}
-  \end{cases}$$
-
-## 十、微分方程
-
-1. 类型
-
-   - 可分离变量
-   - 常数变易法
-   - 高阶线性常系数齐次方程通解
-
-2. 可分离变量
-
-   - 常规
-     $$\frac{dy}{dx} = f(x)g(y)$$
-     $$\Rightarrow \int \frac{dy}{g(y)} = \int f(x) \, dx$$
-
-   - 齐次方程
-     $$\begin{align}
-     &\qquad\qquad\frac{dy}{dx} = f\left(\frac{y}{x}\right)\\
-     &\Rightarrow \text{令} u = \frac{y}{x}, \text{则} \quad x \frac{du}{dx} + u = f(u)\\
-     &\Rightarrow \int \frac{du}{f(u) - u} = \int \frac{1}{x} \, dx
-     \end{align}$$
-     
-     若齐次有系数
-     $$\frac{dy}{dx} = f\left(\frac{ax + by}{cx + dy}\right) = g\left(\frac{y}{x}\right)$$
-     
-     若齐次同时含有常数项
-     $$\begin{align*}
-     &\text{如果 } ad \neq bc \Rightarrow \left\{
-     \begin{array}{l}
-     ax + by + m = 0 \\
-     cx + dy + s = 0
-     \end{array}
-     \right. \Rightarrow \left\{
-     \begin{array}{l}
-     X = x - x_0 \\
-     Y = y - y_0
-     \end{array}
-     \right. \\
-     &\frac{dy}{dx} = f\left(\frac{aX + bY}{cX + dY}\right) = g\left(\frac{Y}{X}\right)\\
-     &\text{如果 } ad = bc \Rightarrow cx + dy = t(ax + by) \\
-     &v = ax + by, \quad \frac{dy}{dx} = f\left(\frac{v + m}{tv + s}\right) \Rightarrow \frac{dv}{dx} - a = b f\left(\frac{v + m}{tv + s}\right)
-     \end{align*}$$
-
-3. 常数变易法
-
-   对于：
-   $$\frac{dy}{dx} + p(x)y = q(x)$$
-
-   若
-   $$\begin{cases}
-   q(x) \equiv 0 \quad \text{则转换为可分离变量类型} \Rightarrow y = f(x, c)\\
-   q(x) \neq 0 \quad c \rightarrow u(x) \Rightarrow y = f(x, u(x)) \rightarrow u(x) \text{带入}
-   \end{cases}$$
-
-   一般的，我们有公式：
-   $$y = e^{-\int p(x) \, dx} \left( \int q(x) e^{\int p(x) \, dx} \, dx + C \right)$$
-
-   特殊地，对于伯努利方程
-   $$\frac{dy}{dx} + p(x)y = q(x)y^n$$
-
-   我们可以：
-   $$\text{设} z = y^{1 - n}$$
-
-   那么有
-   $$\frac{dz}{dx} + (1 - n)p(x)z = (1 - n)q(x)$$
-
-   再次带入常数变易法，所得即为$z$，接着求解$y$
-
-4. 高阶可降次微分方程
-   $$\begin{cases}
-   y^{(n)} = f(x) \Rightarrow n \text{次不定积分} \\
-   y'' = f(x, y') \Rightarrow 令 y' = p(x) \Rightarrow y'' = p'(x) \\
-   y'' = f(y, y') \Rightarrow 令 y' = q(x) \Rightarrow y' \neq q'(x)
-   \end{cases}$$
-
-5. 高阶线性常系数微分方程
-
-   - 解的结构
-
-     齐次方程通解 + 非齐次方程的特解
-
-     前者由特征方程确定，后者可由非齐次项$f(x)$得出
-
-   - 特征方程确定通解
-     $$\begin{align}
-     &y^{(n)} + a_1 y^{(n-1)} + \cdots + a_{n-1} y' + a_n y = 0\\
-     \text{对应的特征方程是}\\
-     &r^n + a_1 r^{n-1} + \cdots + a_{n-1} r + a_n = 0\\
-     \text{解得：}\\
-     &r_1, r_2, \ldots, r_n\\
-     \text{对应}\\
-     &e^{r_1 x}, e^{r_2 x}, \ldots, e^{r_n x}\\
-     \text{则齐次通解为：}\\
-     &C_1 e^{r_1 x} + C_2 e^{r_2 x} + \cdots + C_n e^{r_n x}
-     \end{align}$$
-
-     注意：
-     $$\begin{align*}
-     &\text{若 } r_1 = r_2 = \cdots = r_k \text{（即：$k$ 重根）} \\
-     &\text{则存在 $k$ 个线性无关的解：} \\
-     &e^{r_1 x}, x e^{r_1 x}, \ldots, x^{k-1} e^{r_1 x} \\
-     &\text{若 } r = \alpha \pm i\beta \text{（成对复根）} \\
-     &\text{则由欧拉公式 } e^{ix} = \cos x + i \sin x \text{ 得到一组线性无关的解：} \\
-     &e^{\alpha x} \cos \beta x, e^{\alpha x} \sin \beta x \\
-     &\text{进一步假设若为 $k$ 重根，则：} \\
-     &e^{\alpha x} \cos \beta x, x e^{\alpha x} \cos \beta x, \ldots, x^{k-1} e^{\alpha x} \cos \beta x \\
-     &e^{\alpha x} \sin \beta x, x e^{\alpha x} \sin \beta x, \ldots, x^{k-1} e^{\alpha x} \sin \beta x \\
-     &\text{为其 $2k$ 个线性无关解。}
-     \end{align*}$$
-
-   - 非齐次方程特解$y^{*}$ 其形式几乎由非齐次项$f(x)$确定
-
-     - 若
-       $$f(x) = e^{\lambda x} P_n(x)$$
-       则
-       $$y^{*} = e^{\lambda x} Q_n(x) \cdot x^k$$
-       $$\text{其中}\lambda \text{应为 $k$ 重特征根}$$
-
-     - 若
-       $$f(x) = e^{\lambda x} (P_n(x) \cos \omega x + \widetilde{P}_m(x) \sin \omega x)$$
-       则
-       $$y^{*} = e^{\lambda x} x^k (Q_s(x) \cos (\omega x) + \widetilde{Q}_s \sin (\omega x))$$
-       $$\text{其中}\lambda \pm i\omega \text{应为 $k$ 重特征根}$$
-       $$s = \max(m, n)$$
+## 五、 中值定理
+**前提条件**：在 $[a, b]$ 上连续，在 $(a, b)$ 内可导。
+
+- **罗尔定理 (Rolle)**：若 $f(a) = f(b) \Rightarrow \exists \xi \in (a, b), f'(\xi) = 0$。
+- **拉格朗日中值定理**：$\exists \xi \in (a, b), f'(\xi) = \frac{f(b) - f(a)}{b - a}$。
+- **柯西中值定理**：$\exists \xi \in (a, b), \frac{f'(\xi)}{g'(\xi)} = \frac{f(b) - f(a)}{g(b) - g(a)}$。
+
+---
+
+## 六、 极值、凹凸性与拐点
+
+1.  **驻点**：满足 $f'(x) = 0$ 的点。
+2.  **极值点判定**：
+    - **第一充分条件**：$f'(x)$ 在 $x_0$ 两侧异号。
+    - **第二充分条件**：$f'(x_0)=0$ 且 $f''(x_0) \neq 0$（$f'' < 0$ 极大值，$f'' > 0$ 极小值）。
+3.  **凹凸性**：$f''(x) > 0$（凹/谷），$f''(x) < 0$（凸/峰）。
+4.  **拐点**：$f''(x_0) = 0$（或不存在）且两侧二阶导数符号改变的点。
+
+---
+
+## 七、 泰勒定理
+
+### 1. 泰勒公式
+- **带皮亚诺(Peano)余项**（局部）：
+  $$ f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + o((x - x_0)^n) $$
+- **带拉格朗日(Lagrange)余项**（整体）：
+  $$ f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + \frac{f^{(n + 1)}(\xi)}{(n + 1)!}(x - x_0)^{n + 1}, \quad \xi \in (x_0, x) $$
+
+### 2. 常用麦克劳林展开 ($x_0 = 0$)
+- $e^x = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!} + o(x^n)$
+- $\sin x = x - \frac{x^3}{3!} + \cdots + (-1)^{m-1} \frac{x^{2m-1}}{(2m-1)!} + o(x^{2m})$
+- $\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} + \cdots + (-1)^m \frac{x^{2m}}{(2m)!} + o(x^{2m+1})$
+- $\ln(1+x) = x - \frac{x^2}{2} + \cdots + (-1)^{n-1} \frac{x^{n}}{n} + o(x^n)$
+- $(1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \cdots$
+
+---
+
+## 八、 积分学
+
+### 1. 定积分定义
+$$ \int_{a}^{b} f(x) \, \mathrm{d}x = \lim_{\lambda \to 0} \sum_{i=1}^{n} f(\xi_i) \Delta x_i $$
+- **可积条件**：连续，或有有限个第一类间断点。
+
+### 2. 基本定理与计算
+- **牛顿-莱布尼茨公式**：$\int_{a}^{b} f(x) \, \mathrm{d}x = F(b) - F(a)$。
+- **积分上限函数求导**：
+  $$ \frac{\mathrm{d}}{\mathrm{d}x} \int_{h(x)}^{g(x)} f(t) \, \mathrm{d}t = f(g(x)) \cdot g'(x) - f(h(x)) \cdot h'(x) $$
+- **计算方法**：换元积分法、分部积分法 $\int u \mathrm{d}v = uv - \int v \mathrm{d}u$。
+
+### 3. 应用
+- **旋转体体积**：
+  - 绕 $x$ 轴：$V = \int_{a}^{b} \pi f^2(x) \, \mathrm{d}x$
+  - 绕 $y$ 轴：$V = \int_{a}^{b} 2\pi x f(x) \, \mathrm{d}x$ （柱壳法）
+
+---
+
+## 九、 反常积分
+1.  **无穷限反常积分**：$\int_{a}^{+\infty} f(x) \mathrm{d}x$。
+2.  **瑕积分（无界函数）**：$\int_{a}^{b} f(x) \mathrm{d}x$，其中 $b$ 为瑕点。
+3.  **收敛性判别（$p$-级数标杆）**：
+    - $\int_{a}^{+\infty} \frac{1}{x^p} \mathrm{d}x$：$p > 1$ 收敛，$p \leq 1$ 发散。
+    - $\int_{a}^{b} \frac{1}{(x-a)^q} \mathrm{d}x$：$q < 1$ 收敛，$q \geq 1$ 发散。
+
+---
+
+## 十、 微分方程
+
+### 1. 一阶方程
+- **可分离变量**：$\frac{\mathrm{d}y}{\mathrm{d}x} = f(x)g(y) \Rightarrow \int \frac{\mathrm{d}y}{g(y)} = \int f(x) \mathrm{d}x$。
+- **齐次方程**：$\frac{\mathrm{d}y}{\mathrm{d}x} = f(\frac{y}{x})$，令 $u = \frac{y}{x}$，则 $y' = u + xu'$。
+- **线性方程**：$y' + p(x)y = q(x)$。
+  - **通解公式**：$y = e^{-\int p(x) \mathrm{d}x} \left( \int q(x) e^{\int p(x) \mathrm{d}x} \mathrm{d}x + C \right)$。
+- **伯努利方程**：$y' + p(x)y = q(x)y^n$，令 $z = y^{1-n}$ 线性化。
+
+### 2. 高阶可降阶方程
+- $y^{(n)} = f(x)$：连续积分 $n$ 次。
+- $y'' = f(x, y')$：缺 $y$，令 $p = y'$，则 $y'' = \frac{\mathrm{d}p}{\mathrm{d}x}$。
+- $y'' = f(y, y')$：缺 $x$，令 $p = y'$，则 $y'' = p \frac{\mathrm{d}p}{\mathrm{d}y}$。
+
+### 3. 高阶线性常系数微分方程
+**解的结构**：通解 $y = Y \text{(齐次通解)} + y^* \text{(非齐次特解)}$。
+
+#### (1) 齐次方程通解确立
+对应特征方程：$r^n + a_1 r^{n-1} + \cdots + a_n = 0$。
+
+| 特征根情况 | 对应通解中的项 |
+| :--- | :--- |
+| **单实根** $r$ | $C e^{rx}$ |
+| **$k$ 重实根** $r$ | $(C_0 + C_1 x + \cdots + C_{k-1} x^{k-1}) e^{rx}$ |
+| **单复根** $r = \alpha \pm i\beta$ | $e^{\alpha x} (C_1 \cos \beta x + C_2 \sin \beta x)$ |
+| **$k$ 重复根** $\alpha \pm i\beta$ | $e^{\alpha x} [P_{k-1}(x) \cos \beta x + Q_{k-1}(x) \sin \beta x]$ |
+
+#### (2) 非齐次方程特解 $y^*$ (待定系数法)
+根据 $f(x)$ 形式设定 $y^*$：
+
+- **类型 I**：$f(x) = e^{\lambda x} P_n(x)$
+  - 设定 $y^* = x^k Q_n(x) e^{\lambda x}$
+  - 其中 $k$ 是 $\lambda$ 作为特征方程根的重复次数（非根则 $k=0$）。
+
+- **类型 II**：$f(x) = e^{\lambda x} [P_n(x) \cos \omega x + P_m(x) \sin \omega x]$
+  - 设定 $y^* = x^k e^{\lambda x} [Q_s(x) \cos \omega x + R_s(x) \sin \omega x]$
+  - 其中 $s = \max(n, m)$，$k$ 是 $\lambda \pm i\omega$ 作为特征方程根的重复次数。
