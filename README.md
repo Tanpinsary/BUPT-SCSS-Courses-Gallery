@@ -19,7 +19,7 @@
 | 202501 / 第二学期   | 网络空间安全导论实践（王db）     | 大作业   | [Cyberspace Security Practises](https://github.com/Tanpinsary/BUPT-SCSS-Courses-Gallery/tree/main/202501/Cyberspace%20Security%20Practises) | 自定义选题                                                   |
 | 202509 / 第三学期   | 概率论与数理统计（赖yp）         | 平时作业 | [Probability&Statistics Homework](https://github.com/Tanpinsary/BUPT-SCSS-Courses-Gallery/tree/main/202509/Probability%26Statistics%20Homework) | 缺第一次和最后一次作业，原因是太简单了没排版                 |
 | 202509 / 第三学期   | 信息安全数学基础（陈xb）         | 复习笔记 | [MFIS Notes.pdf](https://github.com/Tanpinsary/BUPT-SCSS-Courses-Gallery/blob/main/202509/MFIS%20Notes.pdf) | 笔记内容大于期末实际考察内容，更偏向于讲义的讲义             |
-| 202509 / 第三学期   | 计算机组成原理与系统结构（邱pf） | 实验报告 | [Compute Structure Labreport.pdf](https://github.com/Tanpinsary/BUPT-SCSS-Courses-Gallery/blob/main/202509/Compute%20Structure%20Labreport.pdf) | btw 如果和我一样不想用 word 模板写报告可以看看 [Lab-Cover-Generator](https://github.com/Tanpinsary/Lab-Cover-Generator) |
+| 202509 / 第三学期   | 计算机组成原理与系统结构（邱pf） | 实验报告 | [Computer Structure Labreport.pdf](https://github.com/Tanpinsary/BUPT-SCSS-Courses-Gallery/blob/main/202509/Compute%20Structure%20Labreport.pdf) | btw 如果和我一样不想用 word 模板写报告可以看看 [Lab-Cover-Generator](https://github.com/Tanpinsary/Lab-Cover-Generator) |
 | 202509 / 第三学期   | 计算机组成原理与系统结构（邱pf） | 平时作业 | [Computer Structure Homework](https://github.com/Tanpinsary/BUPT-SCSS-Courses-Gallery/tree/main/202509/Computer%20Structure%20Homework) |                                                              |
 
 
